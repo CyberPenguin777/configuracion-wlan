@@ -4,6 +4,8 @@
 
 ![Conexión del equipo al router y al módem](images/ImagenRouter.png)
 
+![Portada de la presentación sobre redes inalámbricas](capturas/vista.png)
+
 ## Cómo abrir la presentación
 
 1. Conserva la estructura de la carpeta y abre [index.html](index.html) en un navegador con JavaScript habilitado.
