@@ -9,7 +9,10 @@
 ## Cómo abrir la presentación
 
 1. Conserva la estructura de la carpeta y abre [index.html](index.html) en un navegador con JavaScript habilitado.
-2. Recorre las diapositivas siguiendo el [guion](guion_presentacion.md).
+2. Usa las flechas del teclado para avanzar o retroceder. Para saltar a una diapositiva, escribe su número en la parte superior y pulsa Enter.
+3. Selecciona un apartado para ampliar la explicación y la imagen. Pulsa Esc para cerrar la vista.
+
+El [guion de exposición](guion_presentacion.md) incluye una actividad o pregunta para cada una de las 21 diapositivas.
 
 ## Caso de un campus
 

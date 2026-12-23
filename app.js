@@ -1,461 +1,514 @@
 const slidesData = [
     {
-        title: "Inicio: configuración de redes inalámbricas",
-        isCover: true,
-        content: [
+        "title": "Configuración de redes inalámbricas",
+        "isCover": true,
+        "content": [
             {
-                type: "card",
-                title: "Configuración de redes inalámbricas",
-                text: "<b>Asignatura:</b> Conmutación y enrutamiento de redes de datos.<br><b>Docente:</b> Ing. Marvin Alejandro Arceo Alcocer.",
-                details: `
-                    <div style="display: flex; flex-direction: column; align-items: center; margin-top: -0.5rem;">
-                        <b style="color: var(--primary-color); margin-bottom: 0.5rem;">Alumnos:</b>
-                        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; text-align: left; color: var(--text-main);">
-                            <div>• Cauich Pat Pedro Antonio<br>• Corona Noh Gabriel Danneshe</div>
-                            <div>• Dzul Dzul Juan José<br>• Huh Puc José Manuel</div>
-                        </div>
-                        <b style="margin-top: 0.8rem;">Grupo: 6° 'C'</b>
-                    </div>
-                `,
-                image: "images/Topologia.png",
-                fullWidth: true
+                "type": "card",
+                "title": "Configuración de redes inalámbricas",
+                "text": "Conmutación y enrutamiento de redes de datos · 6.º C<br>Docente: Ing. Marvin Alejandro Arceo Alcocer",
+                "details": "Pedro Antonio Cauich Pat y Gabriel Danneshe Corona Noh<br>Juan José Dzul Dzul y José Manuel Huh Puc",
+                "image": "images/Topologia.png",
+                "fullWidth": true
             }
         ]
     },
     {
-        title: "1. Introducción y evolución",
-        content: [
+        "title": "Del equipo a internet",
+        "content": [
             {
-                type: "card",
-                title: "Objetivo del módulo 13",
-                text: "Implementar una red inalámbrica (WLAN) utilizando tanto un router inalámbrico para sitios remotos como un controlador (WLC) para entornos empresariales.",
-                details: "Aprenderás a configurar SSID, canales, seguridad WPA2 (personal y enterprise), servicios como DHCP/NAT y técnicas de solución de problemas.",
-                image: "images/PracticaWireless.png"
+                "type": "card",
+                "title": "Dos redes para comparar",
+                "text": "En casa, un router suele dar acceso inalámbrico a toda la vivienda. En un campus, varios puntos de acceso atienden distintas zonas.",
+                "details": "Una red local inalámbrica (WLAN) conecta los dispositivos por radio. En el módulo 13 de Packet Tracer se puede comparar la configuración de un router doméstico con la de un controlador inalámbrico (WLC).",
+                "image": "images/PracticaWireless.png"
             },
             {
-                type: "card",
-                title: "De dial-up a la movilidad",
-                text: "Atrás quedaron las conexiones dial-up lentas que bloqueaban la línea telefónica. Hoy, la movilidad es una necesidad.",
-                details: "Las redes inalámbricas permiten conectar smartphones, laptops y tablets en cualquier lugar, pero requieren dispositivos intermediarios complejos y protocolos robustos.",
-                image: "images/ImagenRouter.png"
+                "type": "card",
+                "title": "El enlace de radio",
+                "text": "El teléfono se comunica con un punto de acceso (AP). Desde ahí, el tráfico puede continuar por cable.",
+                "details": "En el esquema, localiza el cable que une el router con el módem. Si ese enlace falla, el teléfono aún puede comunicarse con otros equipos de su red local.",
+                "image": "images/ImagenRouter.png"
             },
             {
-                type: "card",
-                title: "Relación: libertad versus complejidad",
-                text: "A mayor libertad de movimiento, mayor es la necesidad de entender cómo interactúan los puntos de acceso con la infraestructura cableada.",
-                details: "<b>Dependencia:</b> la señal de radio es solo el último tramo; detrás hay switches, routers y servidores de red coordinados.",
-                image: "images/TopologiaSNMP.png"
+                "type": "card",
+                "title": "La red cableada",
+                "text": "Recibir señal Wi-Fi indica que hay cobertura. El acceso a internet depende también del resto de la red.",
+                "details": "Para distinguir un problema de radio de uno de conectividad, compara el acceso a un servicio local con el acceso a un sitio externo.",
+                "image": "images/TopologiaSNMP.png"
             }
         ]
     },
     {
-        title: "2. El router inalámbrico integrado",
-        content: [
+        "title": "El router doméstico",
+        "content": [
             {
-                type: "card",
-                title: "Puertos y antenas",
-                text: "Un router doméstico combina puertos LAN para tu red interna, un puerto WAN para el ISP y antenas para Wi-Fi.",
-                details: "• <b>LAN:</b> conexión cableada local.<br>• <b>WAN:</b> entrada de internet.<br>• <b>Antenas:</b> propagación de radiofrecuencia.",
-                image: "images/ImagenRouter.png"
+                "type": "card",
+                "title": "Conexiones físicas",
+                "text": "Los puertos LAN conectan equipos de la red local. El puerto WAN enlaza el router con el proveedor.",
+                "details": "El punto de acceso integrado comunica los clientes inalámbricos con la LAN. Una impresora conectada por cable puede atenderlos si la configuración permite ese tráfico.",
+                "image": "images/ImagenRouter.png"
             },
             {
-                type: "card",
-                title: "Servicios del router",
-                text: "Proveen seguridad (firewall), DHCP, NAT y calidad de servicio (QoS) en un solo chasis.",
-                details: "Estos servicios permiten que múltiples dispositivos compartan internet de forma segura y eficiente.",
-                image: "images/IPV4.png"
+                "type": "card",
+                "title": "Direcciones de los clientes",
+                "text": "El servicio DHCP puede asignar una dirección IP a cada equipo que se conecta.",
+                "details": "La concesión suele incluir la puerta de enlace y el servidor DNS. La primera permite salir de la subred. El segundo traduce nombres de dominio a direcciones IP.",
+                "image": "images/IPV4.png"
             }
         ]
     },
     {
-        title: "3. Configuración: pasos iniciales",
-        content: [
+        "title": "Primer acceso al router",
+        "content": [
             {
-                type: "steps",
-                title: "Pasos para una red segura",
-                steps: [
-                    { n: 1, title: "Acceso", desc: "Entrar vía navegador a la IP default (ej: 192.168.0.1).", image: "images/IniciarSesion.png" },
-                    { n: 2, title: "Contraseña", desc: "Cambiar 'admin' por una clave robusta inmediatamente.", image: "images/CambiarContraseña.png" },
-                    { n: 3, title: "Pool DHCP", desc: "Definir el rango de IPs para los clientes internos.", image: "images/ServidorDHCP.png" },
-                    { n: 4, title: "Nueva IP", desc: "Cambiar la IP del router (ej: 10.10.10.1) para ocultar defaults.", image: "images/IPV4.png" }
+                "type": "steps",
+                "title": "Configuración de la red local",
+                "steps": [
+                    {
+                        "n": 1,
+                        "title": "Acceso",
+                        "desc": "Consulta la puerta de enlace y abre la dirección de administración del equipo.",
+                        "image": "images/IniciarSesion.png"
+                    },
+                    {
+                        "n": 2,
+                        "title": "Contraseña",
+                        "desc": "Sustituye la contraseña de fábrica por una clave exclusiva para administrar el router.",
+                        "image": "images/CambiarContraseña.png"
+                    },
+                    {
+                        "n": 3,
+                        "title": "Rango DHCP",
+                        "desc": "Reserva las direcciones fijas fuera del intervalo que recibirán los clientes.",
+                        "image": "images/ServidorDHCP.png"
+                    },
+                    {
+                        "n": 4,
+                        "title": "Dirección LAN",
+                        "desc": "Si cambias la subred, ajusta el rango DHCP y vuelve a entrar por la nueva dirección.",
+                        "image": "images/IPV4.png"
+                    }
                 ]
             }
         ]
     },
     {
-        title: "4. Configuración: gestión y login",
-        content: [
+        "title": "Dirección de gestión y acceso seguro",
+        "content": [
             {
-                type: "card",
-                title: "Gestión de IPs",
-                text: "Al cambiar la dirección del router, perderás conexión temporalmente.",
-                details: "Es vital anotar la nueva IP. El cliente recibirá una nueva IP automáticamente vía DHCP tras renovar la conexión.",
-                image: "images/ImagenRouter.png"
+                "type": "card",
+                "title": "Dirección del router",
+                "text": "En una red 192.168.10.0/24, el router puede usar 192.168.10.1 y repartir direcciones de la .100 a la .199.",
+                "details": "El intervalo deja otras direcciones para equipos con configuración fija. Antes de asignar una, comprueba que esté libre.",
+                "image": "images/ImagenRouter.png"
             },
             {
-                type: "card",
-                title: "Login de seguridad",
-                text: "El router siempre solicitará autorización. No dejes las credenciales de fábrica (admin/admin).",
-                details: "Usa HTTPS siempre que sea posible para evitar que tus claves viajen en texto plano por la red inalámbrica.",
-                image: "images/SesionWLC.png"
+                "type": "card",
+                "title": "Sesión de administración",
+                "text": "Usa HTTPS para proteger las credenciales durante el acceso al panel.",
+                "details": "Comprueba que la dirección corresponda al equipo previsto. Si aparece una advertencia de certificado, verifica su origen antes de introducir la contraseña.",
+                "image": "images/SesionWLC.png"
             }
         ]
     },
     {
-        title: "5. Configuración inalámbrica avanzada",
-        content: [
+        "title": "Nombre de red y radio",
+        "content": [
             {
-                type: "card",
-                title: "Nombre de red (SSID)",
-                text: "El Service Set Identifier (SSID) es el nombre que los usuarios ven al buscar Wi-Fi.",
-                details: "Se recomienda un nombre descriptivo pero que no revele información sensible de la empresa.",
-                image: "images/ConfigurarSSID.png"
+                "type": "card",
+                "title": "Nombre de la red",
+                "text": "El SSID identifica la red que aparece en la lista de conexiones del cliente.",
+                "details": "Varios puntos de acceso pueden anunciar el mismo SSID. El nombre por sí solo no demuestra que una red sea de confianza.",
+                "image": "images/ConfigurarSSID.png"
             },
             {
-                type: "card",
-                title: "Modos de red",
-                text: "Selecciona el estándar (802.11 b/g/n/ac/ax) según la compatibilidad de tus dispositivos.",
-                details: "<b>Tip:</b> el modo 'Mixed' asegura que dispositivos viejos puedan conectar, pero puede ralentizar la red.",
-                image: "images/InfoPuntoAcceso.png"
+                "type": "card",
+                "title": "Banda y canal",
+                "text": "Los equipos cercanos que usan el mismo canal comparten tiempo de transmisión.",
+                "details": "En 2.4 GHz, los canales 1, 6 y 11 son una opción habitual con un ancho de 20 MHz donde estén permitidos. Comprueba la ocupación antes de elegir.",
+                "image": "images/InfoPuntoAcceso.png"
             },
             {
-                type: "card",
-                title: "El servidor RADIUS",
-                text: "802.1X es el estándar para control de acceso basado en puertos. En redes inalámbricas, centraliza la autenticación.",
-                details: "El servidor RADIUS (como PC-A en nuestra topología) maneja la base de datos de usuarios, permitiendo que el WLC delegue la validación de credenciales.",
-                image: "images/RADIUS.png"
+                "type": "card",
+                "title": "Acceso por usuario",
+                "text": "Una WLAN de campus puede pedir credenciales individuales en lugar de una clave compartida.",
+                "details": "Con 802.1X, el equipo de red consulta al servidor RADIUS para decidir si permite el acceso. El canal de radio no determina los permisos del usuario.",
+                "image": "images/RADIUS.png"
             }
         ]
     },
     {
-        title: "6. Redes de malla (Mesh)",
-        content: [
+        "title": "Redes en malla",
+        "content": [
             {
-                type: "card",
-                title: "¿Qué es Mesh?",
-                text: "Un sistema de varios nodos que actúan como una única red Wi-Fi en toda la casa.",
-                details: "A diferencia de los repetidores, los nodos se comunican entre sí para encontrar la ruta más rápida hacia el router.",
-                image: "images/RedMalla.png",
-                fullWidth: true
+                "type": "card",
+                "title": "Cómo se conectan los nodos",
+                "text": "En una malla, un nodo puede enviar el tráfico a través de otro para llegar a la red cableada.",
+                "details": "Si los clientes y los enlaces entre nodos comparten el mismo canal, cada retransmisión consume parte del tiempo disponible.",
+                "image": "images/RedMalla.png",
+                "fullWidth": true
             },
             {
-                type: "card",
-                title: "Roaming fluido",
-                text: "Te mueves por el edificio y tu dispositivo salta de un nodo a otro sin desconectarse.",
-                details: "El sistema decide automáticamente a qué nodo conectarte basándose en la potencia de la señal.",
-                image: "images/RedMalla.png",
-                fullWidth: true
+                "type": "card",
+                "title": "Cambio de punto de acceso",
+                "text": "Al caminar por el edificio, el cliente puede cambiar de punto de acceso y conservar el nombre de red.",
+                "details": "El dispositivo suele decidir cuándo cambiar. La continuidad de una llamada depende de la cobertura y del tiempo que tarda en completar la transición.",
+                "image": "images/RedMalla.png",
+                "fullWidth": true
             }
         ]
     },
     {
-        title: "7. NAT y calidad de servicio (QoS)",
-        content: [
+        "title": "Traducción de direcciones y prioridad",
+        "content": [
             {
-                type: "card",
-                title: "NAT (Traducción de direcciones)",
-                text: "Permite que muchos dispositivos usen una única IP pública para salir a Internet.",
-                details: "El router lleva un registro de qué dispositivo interno solicitó qué dato del exterior.",
-                image: "images/NATIPV4.png"
+                "type": "card",
+                "title": "NAT y PAT",
+                "text": "NAT traduce direcciones IP. Con PAT, varios equipos pueden compartir una dirección pública mediante puertos distintos.",
+                "details": "El router registra la correspondencia entre cada conexión interna y el puerto externo. Así puede entregar las respuestas al cliente adecuado.",
+                "image": "images/NATIPV4.png"
             },
             {
-                type: "card",
-                title: "Calidad de servicio (QoS)",
-                text: "Garantiza que el tráfico crítico (voz/video) pase antes que el correo o descargas.",
-                details: "<b>Beneficio:</b> evita que una descarga pesada arruine una videoconferencia o llamada IP.",
-                image: "images/Calidad.png"
+                "type": "card",
+                "title": "Calidad de servicio",
+                "text": "Cuando un enlace se satura, la calidad de servicio (QoS) permite dar prioridad al tráfico sensible al retraso.",
+                "details": "Una llamada tolera peor una espera larga que una descarga. La prioridad cambia el orden de envío, pero la capacidad del enlace sigue siendo la misma.",
+                "image": "images/Calidad.png"
             },
             {
-                type: "card",
-                title: "Reenvío de puertos",
-                text: "Permite que servicios internos (Web, juegos) sean accesibles desde el exterior.",
-                details: "<b>Regla:</b> mapea un puerto externo específico a la IP interna del servidor que provee el servicio.",
-                image: "images/ReenviarPuertos.png"
+                "type": "card",
+                "title": "Reenvío de puertos",
+                "text": "Una regla de reenvío dirige el tráfico que llega a un puerto externo hacia un servicio interno.",
+                "details": "El destino debe conservar una dirección estable. Limita la regla al servicio necesario y revisa quién debe tener acceso.",
+                "image": "images/ReenviarPuertos.png"
             }
         ]
     },
     {
-        title: "8. Arquitectura y topología WLC",
-        content: [
+        "title": "El controlador inalámbrico",
+        "content": [
             {
-                type: "card",
-                title: "¿Qué es un WLC?",
-                text: "El Wireless LAN Controller (WLC) es el cerebro de la red inalámbrica empresarial, permitiendo la gestión centralizada de múltiples APs.",
-                details: "A diferencia de los APs autónomos, los APs basados en controlador (LAPs) no requieren configuración manual individual. El WLC automatiza el despliegue, la gestión de canales y la potencia de radiofrecuencia.",
-                image: "images/WLC.png",
-                fullWidth: true
+                "type": "card",
+                "title": "Función del WLC",
+                "text": "El controlador distribuye la configuración a los puntos de acceso que administra.",
+                "details": "Un cambio de política puede aplicarse a los AP asignados a la WLAN sin abrir una sesión de gestión en cada equipo.",
+                "image": "images/WLC.png",
+                "fullWidth": true
             },
             {
-                type: "card",
-                title: "LWAPP y CAPWAP",
-                text: "Son los protocolos que permiten la comunicación entre los LAPs y el controlador central.",
-                details: "Los LAPs usan túneles CAPWAP para encapsular el tráfico de datos y de control hacia el WLC. Esto permite que el controlador tome decisiones inteligentes sobre el roaming y el balanceo de carga.",
-                image: "images/Topologia.png"
+                "type": "card",
+                "title": "Comunicación con los AP",
+                "text": "CAPWAP transporta mensajes de control entre el punto de acceso y el WLC.",
+                "details": "CAPWAP sucedió a LWAPP. Según el modo de operación, los datos del cliente pueden viajar por un túnel al controlador o salir por la red local del AP.",
+                "image": "images/Topologia.png"
             },
             {
-                type: "card",
-                title: "Puertos vs interfaces",
-                text: "En un WLC, los puertos son conexiones físicas y las interfaces son entidades virtuales lógicas.",
-                details: "• <b>Puertos:</b> conectores físicos (troncales) hacia el switch.<br>• <b>Interfaces:</b> similares a las VLANs, cada WLAN se mapea a una interfaz virtual que lleva el tráfico a la red cableada.",
-                image: "images/ConfiguracionAvanzada.png"
+                "type": "card",
+                "title": "Puertos e interfaces",
+                "text": "Un puerto conecta el equipo al switch. Una interfaz lógica permite asociar el tráfico con una VLAN.",
+                "details": "En el controlador de la práctica, la interfaz seleccionada para la WLAN determina la red virtual que recibe el tráfico del cliente.",
+                "image": "images/ConfiguracionAvanzada.png"
             }
         ]
     },
     {
-        title: "9. Acceso y monitoreo del WLC",
-        content: [
+        "title": "Estado del controlador",
+        "content": [
             {
-                type: "card",
-                title: "Acceso al dashboard",
-                text: "Se accede mediante una dirección IP de gestión a través de un navegador web (HTTPS).",
-                details: "Una vez autenticado, el administrador ve el 'Network summary', un panel que muestra APs asociados, clientes activos y posibles APs sospechosos (rogues).",
-                image: "images/SesionWLC.png"
+                "type": "card",
+                "title": "Panel de gestión",
+                "text": "La dirección de administración permite consultar el estado del WLC desde un navegador.",
+                "details": "Tras iniciar sesión, revisa cuántos AP están registrados. Un controlador accesible puede tener puntos de acceso fuera de servicio.",
+                "image": "images/SesionWLC.png"
             },
             {
-                type: "card",
-                title: "Información del AP",
-                text: "El WLC proporciona telemetría detallada de cada punto de acceso unido a la red.",
-                details: "Desde el menú 'Access points', se puede verificar la dirección IP del AP (ej. 192.168.200.3), el puerto del switch al que está conectado vía CDP y su estado operativo actual.",
-                image: "images/InfoPuntoAcceso.png"
+                "type": "card",
+                "title": "Registro del AP",
+                "text": "Busca el punto de acceso por su nombre y comprueba la dirección IP que recibió.",
+                "details": "Si no aparece, verifica su alimentación y la conectividad con el controlador antes de modificar la WLAN.",
+                "image": "images/InfoPuntoAcceso.png"
             }
         ]
     },
     {
-        title: "10. Configuración de WLAN en el WLC",
-        content: [
+        "title": "Crear una WLAN en el controlador",
+        "content": [
             {
-                type: "steps",
-                title: "Proceso de configuración (7 pasos)",
-                steps: [
-                    { n: 1, title: "Crear", desc: "Definir nombre de perfil y SSID (ej. Wireless_LAN).", image: "images/NuevaWLAN.png" },
-                    { n: 2, title: "Habilitar", desc: "Activar el estado de la WLAN para que sea visible.", image: "images/HabilitarWLAN.png" },
-                    { n: 3, title: "Interfaz", desc: "Seleccionar la interfaz VLAN que llevará el tráfico.", image: "images/SeleccionarInterfaz.png" },
-                    { n: 4, title: "Seguridad", desc: "Configurar WPA2-PSK o 802.1X (RADIUS).", image: "images/VerificarAES.png" },
-                    { n: 5, title: "Verificar", desc: "Confirmar que la WLAN aparece en la lista de 'WLANs'.", image: "images/VerificarWLAN.png" },
-                    { n: 6, title: "Monitorear", desc: "Ver clientes asociándose en tiempo real.", image: "images/MonitorearWLAN.png" },
-                    { n: 7, title: "Detalles", desc: "Revisar IP y estadísticas de los clientes conectados.", image: "images/Detalles.png" }
+                "type": "steps",
+                "title": "Del perfil al primer cliente",
+                "steps": [
+                    {
+                        "n": 1,
+                        "title": "Perfil",
+                        "desc": "Crea el perfil y escribe el SSID que verá el usuario.",
+                        "image": "images/NuevaWLAN.png"
+                    },
+                    {
+                        "n": 2,
+                        "title": "Estado",
+                        "desc": "Localiza la opción de habilitación. Actívala tras definir la seguridad.",
+                        "image": "images/HabilitarWLAN.png"
+                    },
+                    {
+                        "n": 3,
+                        "title": "Interfaz",
+                        "desc": "Asocia la WLAN con la interfaz de la VLAN prevista.",
+                        "image": "images/SeleccionarInterfaz.png"
+                    },
+                    {
+                        "n": 4,
+                        "title": "Seguridad",
+                        "desc": "Configura WPA2 con AES y el método de autenticación elegido.",
+                        "image": "images/VerificarAES.png"
+                    },
+                    {
+                        "n": 5,
+                        "title": "Comprobación",
+                        "desc": "Aplica los cambios y verifica que la WLAN esté habilitada.",
+                        "image": "images/VerificarWLAN.png"
+                    },
+                    {
+                        "n": 6,
+                        "title": "Asociación",
+                        "desc": "Conecta un equipo de prueba y búscalo en la lista de clientes.",
+                        "image": "images/MonitorearWLAN.png"
+                    },
+                    {
+                        "n": 7,
+                        "title": "Dirección IP",
+                        "desc": "Abre sus detalles y comprueba la subred asignada.",
+                        "image": "images/Detalles.png"
+                    }
                 ]
             }
         ]
     },
     {
-        title: "11. Seguridad enterprise (WPA2 enterprise)",
-        content: [
+        "title": "Autenticación con WPA2",
+        "content": [
             {
-                type: "comparison",
-                title: "Personal versus enterprise",
-                left: { title: "WPA2 personal", desc: "Clave única para todos. Vulnerable si un empleado se va y conoce la clave." },
-                right: { title: "WPA2 enterprise", desc: "Credenciales únicas (usuario/pass) validadas por un servidor externo RADIUS." }
+                "type": "comparison",
+                "title": "Cómo se acredita el acceso",
+                "left": {
+                    "title": "WPA2 personal",
+                    "desc": "Los equipos comparten una clave. Sustituirla obliga a actualizar los dispositivos autorizados."
+                },
+                "right": {
+                    "title": "WPA2 empresarial",
+                    "desc": "Cada usuario o equipo se identifica mediante 802.1X. Es posible revocar una cuenta de forma individual."
+                }
             },
             {
-                type: "card",
-                title: "Servidor RADIUS (AAA)",
-                text: "Maneja autenticación, autorización y auditoría. Centraliza la base de datos de usuarios.",
-                details: "<b>Relación clave:</b> el WLC actúa como intermediario entre el cliente y el servidor RADIUS (ej: PC-A).",
-                image: "images/RADIUS.png",
-                fullWidth: true
+                "type": "card",
+                "title": "Servidor RADIUS",
+                "text": "El servidor evalúa las credenciales y devuelve una decisión de acceso.",
+                "details": "El secreto que comparten el controlador y el servidor protege su comunicación. Es distinto de la contraseña que introduce el usuario.",
+                "image": "images/RADIUS.png",
+                "fullWidth": true
             }
         ]
     },
     {
-        title: "12. VLANs y DHCP en el WLC",
-        content: [
+        "title": "VLAN y asignación de direcciones",
+        "content": [
             {
-                type: "card",
-                title: "Interfaces virtuales",
-                text: "El WLC mapea WLANs a interfaces virtuales que están vinculadas a VLANs cableadas.",
-                details: "<b>Ejemplo:</b> la WLAN 'Datos' se mapea a la VLAN 5. Todo el tráfico de esa WLAN sale al switch etiquetado con el ID 5.",
-                image: "images/InfoPuntoAcceso.png"
+                "type": "card",
+                "title": "Interfaz de la WLAN",
+                "text": "La WLAN de alumnos puede asociarse a la VLAN 5 para separar su tráfico del de administración.",
+                "details": "En la topología de la práctica, comprueba que el enlace troncal hacia el switch admita la VLAN 5 y que la interfaz corresponda a su subred.",
+                "image": "images/InfoPuntoAcceso.png"
             },
             {
-                type: "card",
-                title: "DHCP scope interno",
-                text: "El controlador puede gestionar pools de direcciones IP para los APs o los clientes.",
-                details: "Generalmente el WLC actúa como relay, pero para laboratorios puede asignar IPs directamente a los puntos de acceso.",
-                image: "images/NombrarAlcance.png"
+                "type": "card",
+                "title": "Ámbito DHCP",
+                "text": "El ámbito define qué direcciones puede prestar el servidor a los clientes de una subred.",
+                "details": "Si el servidor está en otra red, puede hacer falta un agente de retransmisión DHCP. Comprueba también que queden direcciones libres.",
+                "image": "images/NombrarAlcance.png"
             }
         ]
     },
     {
-        title: "13. Monitoreo y SNMP",
-        content: [
+        "title": "Supervisión de la WLAN",
+        "content": [
             {
-                type: "card",
-                title: "SNMP (Monitoreo)",
-                text: "Protocolo para enviar mensajes de gestión (traps) a un servidor central.",
-                details: "Permite alertar sobre fallas de APs o saturación de canales en tiempo real.",
-                image: "images/SNMPComunity.png"
+                "type": "card",
+                "title": "Supervisión con SNMP",
+                "text": "SNMP permite consultar contadores y recibir avisos sobre el estado de los equipos.",
+                "details": "La práctica muestra una comunidad SNMP. En equipos compatibles, SNMPv3 permite usar autenticación y cifrado para proteger la gestión.",
+                "image": "images/SNMPComunity.png"
             },
             {
-                type: "card",
-                title: "Estado de clientes",
-                text: "Supervisión detallada de la señal (RSSI) y calidad de conexión de cada usuario.",
-                details: "Ayuda a identificar zonas muertas o dispositivos con problemas de compatibilidad.",
-                image: "images/NetworkSummary.png"
+                "type": "card",
+                "title": "Estado de los clientes",
+                "text": "La lista de clientes indica a qué AP está asociado cada dispositivo.",
+                "details": "Relaciona las desconexiones con la intensidad de señal y los reintentos. Una medición aislada no basta para localizar una interferencia.",
+                "image": "images/NetworkSummary.png"
             }
         ]
     },
     {
-        title: "14. Metodología de solución de problemas",
-        content: [
+        "title": "Cómo aislar una falla",
+        "content": [
             {
-                type: "steps",
-                title: "Metodología científica (6 pasos)",
-                steps: [
-                    { n: 1, title: "Identificar", desc: "Reunir información del usuario y del sistema.", image: "images/step1_identify.png" },
-                    { n: 2, title: "Teoría", desc: "Causas probables (distancia, cables, configuración).", image: "images/step2_theory.png" },
-                    { n: 3, title: "Validar", desc: "Probar la teoría para confirmar la raíz del problema.", image: "images/step3_validate.png" },
-                    { n: 4, title: "Plan", desc: "Establecer pasos para corregir y ejecutar la solución.", image: "images/step4_plan.png" },
-                    { n: 5, title: "Verificar", desc: "Asegurar que todo funcione y aplicar medidas preventivas.", image: "images/step5_verify.png" },
-                    { n: 6, title: "Documentar", desc: "Registrar qué pasó y cómo se arregló para el futuro.", image: "images/step6_document.png" }
+                "type": "steps",
+                "title": "Registro de una incidencia",
+                "steps": [
+                    {
+                        "n": 1,
+                        "title": "Alcance",
+                        "desc": "Identifica a quién afecta la falla y desde cuándo ocurre.",
+                        "image": "images/step1_identify.png"
+                    },
+                    {
+                        "n": 2,
+                        "title": "Hipótesis",
+                        "desc": "Elige una causa que explique los síntomas.",
+                        "image": "images/step2_theory.png"
+                    },
+                    {
+                        "n": 3,
+                        "title": "Prueba",
+                        "desc": "Cambia una sola condición y observa el resultado.",
+                        "image": "images/step3_validate.png"
+                    },
+                    {
+                        "n": 4,
+                        "title": "Corrección",
+                        "desc": "Aplica el ajuste y conserva la configuración anterior.",
+                        "image": "images/step4_plan.png"
+                    },
+                    {
+                        "n": 5,
+                        "title": "Verificación",
+                        "desc": "Repite la tarea que fallaba desde el equipo afectado.",
+                        "image": "images/step5_verify.png"
+                    },
+                    {
+                        "n": 6,
+                        "title": "Registro",
+                        "desc": "Anota la causa y la evidencia de que el servicio se recuperó.",
+                        "image": "images/step6_document.png"
+                    }
                 ]
             }
         ]
     },
     {
-        title: "15. Escenario: cliente inalámbrico",
-        content: [
+        "title": "Un cliente sin dirección válida",
+        "content": [
             {
-                type: "card",
-                title: "Cliente no conecta",
-                text: "Usa 'ipconfig' para ver si tiene IP. Si no, revisa el servidor DHCP o la clave de seguridad.",
-                details: "<b>Falla física:</b> revisa si el AP tiene energía (PoE) y si los cables están en buen estado.",
-                image: "images/ClienteDesconectado.png"
+                "type": "card",
+                "title": "El equipo muestra 169.254.8.12",
+                "text": "Una dirección local de enlace puede indicar que el cliente no recibió respuesta de DHCP.",
+                "details": "Comprueba que el equipo se haya autenticado. Después revisa si otro cliente de la misma VLAN obtiene una concesión. Si ambos fallan, verifica el rango disponible y el camino al servidor.",
+                "image": "images/ClienteDesconectado.png"
             }
         ]
     },
     {
-        title: "16. Escenario: red lenta y firmware",
-        content: [
+        "title": "Una conexión lenta",
+        "content": [
             {
-                type: "card",
-                title: "Red lenta o inestable",
-                text: "Interferencias o mala ubicación pueden degradar la señal.",
-                details: "Divide el tráfico entre las bandas de 2.4 GHz y 5 GHz para optimizar el rendimiento.",
-                image: "images/RedLenta.png"
+                "type": "card",
+                "title": "Rendimiento local",
+                "text": "Compara una transferencia dentro de la LAN con una descarga desde internet.",
+                "details": "Si el tráfico local mantiene su velocidad, revisa el enlace de salida antes de cambiar el canal de radio.",
+                "image": "images/RedLenta.png"
             },
             {
-                type: "card",
-                title: "Actualización de firmware",
-                text: "Bugs y fallas de seguridad se corrigen actualizando el software del router o WLC.",
-                details: "En entornos WLC, puedes pre-descargar el firmware a los APs para minimizar el tiempo de caída de la red.",
-                image: "images/Firmware1.png"
+                "type": "card",
+                "title": "Firmware",
+                "text": "Consulta las notas de la versión para saber si una actualización corrige el fallo observado.",
+                "details": "Confirma el modelo exacto y guarda la configuración antes de actualizar. Programa la intervención cuando una interrupción afecte a menos usuarios.",
+                "image": "images/Firmware1.png"
             },
             {
-                type: "card",
-                title: "Optimización de cobertura",
-                text: "Evita obstrucciones físicas como muebles o paredes gruesas que bloquean la señal de radio.",
-                details: "Si el rango es insuficiente, considera el uso de extensores o puntos de acceso adicionales en malla.",
-                image: "images/Firmware2.png"
+                "type": "card",
+                "title": "Cobertura",
+                "text": "Mide la señal en los lugares donde se utiliza la red.",
+                "details": "Si el rendimiento mejora al acercarte al AP, revisa los obstáculos y la ocupación del canal. Aumentar la potencia puede generar más interferencia en otras aulas.",
+                "image": "images/Firmware2.png"
             }
         ]
     },
     {
-        title: "17. Laboratorios prácticos (Packet Tracer)",
-        content: [
+        "title": "Práctica en Packet Tracer",
+        "content": [
             {
-                type: "steps",
-                title: "PT: configuración de WPA2 enterprise",
-                steps: [
-                    { n: 1, title: "RADIUS", desc: "Configurar IP y secreto compartido en el servidor RADIUS.", image: "images/RADIUS2.png" },
-                    { n: 2, title: "WLC", desc: "Agregar la IP del servidor RADIUS en la gestión del WLC.", image: "images/ConfigurarServidor.png" },
-                    { n: 3, title: "WLAN", desc: "Crear WLAN 'CompanyName', asignar a VLAN 5 y seguridad 802.1X.", image: "images/NuevaWLAN.png" },
-                    { n: 4, title: "Client", desc: "En PC-A Wireless Config, seleccionar perfil enterprise y usuario 'Bob'.", image: "images/TopologiaVLAN5.png" }
+                "type": "steps",
+                "title": "Acceso empresarial a CompanyName",
+                "steps": [
+                    {
+                        "n": 1,
+                        "title": "RADIUS",
+                        "desc": "Registra el WLC como cliente del servidor y define el secreto compartido.",
+                        "image": "images/RADIUS2.png"
+                    },
+                    {
+                        "n": 2,
+                        "title": "Controlador",
+                        "desc": "Añade la IP del servidor RADIUS y el mismo secreto en el WLC.",
+                        "image": "images/ConfigurarServidor.png"
+                    },
+                    {
+                        "n": 3,
+                        "title": "WLAN",
+                        "desc": "Asocia CompanyName con la VLAN 5 y habilita WPA2 empresarial con 802.1X.",
+                        "image": "images/NuevaWLAN.png"
+                    },
+                    {
+                        "n": 4,
+                        "title": "PC-A",
+                        "desc": "Selecciona CompanyName e inicia sesión con la cuenta de Bob.",
+                        "image": "images/TopologiaVLAN5.png"
+                    }
                 ]
             }
         ]
     },
     {
-        title: "18. Síntesis de procesos WLC",
-        content: [
+        "title": "Comprobación de la configuración",
+        "content": [
             {
-                type: "card",
-                title: "Gestión y aprovisionamiento",
-                text: "La administración centralizada permite configurar múltiples APs desde una única interfaz web segura (HTTPS).",
-                details: "<b>Procesos clave:</b><br>• <b>Acceso:</b> ingreso vía IP de gestión con credenciales AAA.<br>• <b>Creación de WLAN:</b> definición de SSID y mapeo a interfaces VLAN específicas.<br>• <b>Propagación:</b> los cambios se sincronizan automáticamente con todos los LAPs asociados.",
-                image: "images/SesionWLC.png"
+                "type": "card",
+                "title": "Del controlador al aula",
+                "text": "Una WLAN habilitada debe estar disponible en los puntos de acceso que dan servicio a esa zona.",
+                "details": "Revisa la asignación del perfil al AP. Comprueba desde el aula que el equipo detecte el SSID y pueda completar la conexión.",
+                "image": "images/SesionWLC.png"
             }
         ]
     },
     {
-        title: "19. Resumen de temas",
-        content: [
+        "title": "Cómo interpretar los resultados",
+        "content": [
             {
-                type: "card",
-                title: "Conceptos fundamentales",
-                text: "La configuración inalámbrica exitosa depende de una base cableada sólida y servicios auxiliares bien configurados.",
-                details: "<b>Relaciones clave:</b><br>• WLC gestiona LAPs vía CAPWAP.<br>• RADIUS centraliza la seguridad enterprise.<br>• NAT/DHCP permiten la conectividad IP y acceso a Internet.",
-                image: "images/Topologia.png"
+                "type": "card",
+                "title": "El equipo se conecta, pero no abre una página",
+                "text": "Una dirección IP válida permite avanzar a la siguiente prueba. Comprueba si el cliente alcanza la puerta de enlace.",
+                "details": "Si un servicio responde por dirección IP y falla por nombre, revisa el servidor DNS configurado. Usa el mismo destino en ambas pruebas.",
+                "image": "images/Topologia.png"
             }
         ]
     },
     {
-        title: "Final de la presentación",
-        isCover: true,
-        content: [
+        "title": "Pregunta de cierre",
+        "isCover": true,
+        "content": [
             {
-                type: "card",
-                title: "¡Gracias por su atención!",
-                text: "Configuración de redes inalámbricas",
-                details: "<b>Módulo 13</b><br>Conmutación y enrutamiento de redes de datos.<br>ISC - 6° 'C'",
-                image: "images/Final.png",
-                fullWidth: true
+                "type": "card",
+                "title": "¿Dónde empezarías la revisión?",
+                "text": "Un estudiante se conecta en la biblioteca, pero pierde el acceso al llegar al aula. ¿Qué compararías primero?",
+                "details": "Comprueba si el equipo cambió de AP y si conserva una dirección válida para la red del aula. Esos datos permiten decidir si conviene revisar la cobertura o la configuración de la VLAN.",
+                "image": "images/Final.png",
+                "fullWidth": true
             }
         ]
     }
 ];
 
-// Mapa de stickers FIJOS por diapositiva (2 únicos por tema)
-const SLIDE_STICKERS = {
-    0: ['images/svg/router.svg', 'images/svg/wifi.svg'],
-    1: ['images/svg/globe.svg', 'images/svg/mobile.svg'],
-    2: ['images/svg/access_point.svg', 'images/svg/ethernet.svg'],
-    3: ['images/svg/tech_gear.svg', 'images/svg/key_security.svg'],
-    4: ['images/svg/password_vault.svg', 'images/svg/identity.svg'],
-    5: ['images/svg/frequency_24.svg', 'images/svg/frequency_5.svg'],
-    6: ['images/svg/mesh_node.svg', 'images/svg/antenna.svg'],
-    7: ['images/svg/cloud.svg', 'images/svg/data_packet.svg'],
-    8: ['images/svg/wlc_controller.svg', 'images/svg/network_node.svg'],
-    9: ['images/svg/ssh_terminal.svg', 'images/svg/laptop.svg'],
-    10: ['images/svg/wifi_6.svg', 'images/svg/vlan_tag.svg'],
-    11: ['images/svg/security.svg', 'images/svg/server.svg'],
-    12: ['images/svg/fiber_optic.svg', 'images/svg/dns_search.svg'],
-    13: ['images/svg/ping_radar.svg', 'images/svg/database.svg'],
-    14: ['images/svg/shield_star.svg', 'images/svg/bio_scan.svg'],
-    15: ['images/svg/ip_block.svg', 'images/svg/signal_bars.svg'],
-    16: ['images/svg/cooling_fan.svg', 'images/svg/power_cord.svg'],
-    17: ['images/svg/stack_cable.svg', 'images/svg/module_card.svg'],
-    18: ['images/svg/antenna_tower.svg', 'images/svg/satellite.svg'],
-    19: ['images/svg/roaming.svg', 'images/svg/heart_wifi.svg'],
-    20: ['images/svg/firewall.svg', 'images/svg/vpn_tunnel.svg']
-};
-
-// Map themes to slides (simplified lookup)
-const SLIDE_THEMES = {
-    1: 'wireless',      // Inicio
-    2: 'wireless',      // Intro
-    3: 'hardware',      // Integrated Router
-    4: 'hardware',      // Initial Config
-    5: 'wireless',      // Advanced Wireless
-    6: 'wireless',      // Mesh
-    7: 'connectivity',  // NAT/QoS
-    8: 'hardware',      // WLC Intro
-    9: 'hardware',      // WLC Monitor
-    10: 'hardware',     // WLC WLAN Config
-    11: 'security',     // Security Enterprise
-    12: 'security',     // Auth/SNMP
-    13: 'connectivity', // Monitoring
-    14: 'connectivity', // Troubleshooting I (Metodología)
-    15: 'connectivity', // Scenario: Client
-    16: 'connectivity', // Scenario: Red lenta
-    17: 'connectivity', // Lab Enterprise
-    18: 'wireless',     // Síntesis
-    19: 'wireless',     // Resumen final
-    20: 'wireless'      // Final
-};
-
 let currentSlide = 0;
-let isExpandedAll = false;
+let previousFocus;
 
 window.openModal = (slideIndex, contentIndex) => {
     const item = slidesData[slideIndex].content[contentIndex];
@@ -469,14 +522,21 @@ window.openModal = (slideIndex, contentIndex) => {
         ${item.image ? `<img src="${item.image}" alt="${item.title}">` : ''}
     `;
 
+    modalBody.scrollTop = 0;
+    previousFocus = document.activeElement;
     modalOverlay.classList.add('active');
+    document.getElementById('app').inert = true;
+    modalOverlay.querySelector('.modal-close').focus();
     document.body.style.overflow = 'hidden'; // Prevent scroll
 };
 
 window.closeModal = () => {
     const modalOverlay = document.getElementById('modalOverlay');
     const modalContent = document.querySelector('.modal-content');
+    if (!modalOverlay.classList.contains('active')) return;
     modalOverlay.classList.remove('active');
+    document.getElementById('app').inert = false;
+    previousFocus?.focus();
     modalContent.classList.remove('fullscreen'); // Reset maximize state
     document.body.style.overflow = ''; // Restore scroll
 };
@@ -491,7 +551,11 @@ window.openModalWithData = (title, text, image) => {
         ${image ? `<img src="${image}" alt="${title}">` : ''}
     `;
 
+    modalBody.scrollTop = 0;
+    previousFocus = document.activeElement;
     modalOverlay.classList.add('active');
+    document.getElementById('app').inert = true;
+    modalOverlay.querySelector('.modal-close').focus();
     document.body.style.overflow = 'hidden';
 };
 
@@ -534,13 +598,11 @@ function init() {
         };
     }
 
-    const expandBtn = document.getElementById('expandAllBtn');
-    if (expandBtn) expandBtn.style.display = 'none';
-
     document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeModal();
+        if (document.getElementById('modalOverlay').classList.contains('active') || e.target === slideInput) return;
         if (e.key === 'ArrowRight') nextSlide();
         if (e.key === 'ArrowLeft') prevSlide();
-        if (e.key === 'Escape') closeModal();
     });
 }
 
@@ -553,50 +615,20 @@ function renderSlide() {
 
     let html = data.isCover ? '' : `<h2 class="slide-title">${data.title}</h2>`;
 
-    if (!data.isCover) {
-        const stickers = SLIDE_STICKERS[currentSlide] || SLIDE_STICKERS[0];
-
-        const anchors = [
-            { bottom: '3%', left: '18%', origin: 'translateX(0)' },
-            { bottom: '3%', right: '18%', origin: 'translateX(0)' }
-        ];
-
-        anchors.forEach((pos, idx) => {
-            const img = stickers[idx];
-
-            // Deterministic rotation based on slide index
-            const rot = ((currentSlide * 17 + idx * 23) % 16 - 8);
-
-            const styleString = Object.entries(pos)
-                .filter(([k]) => k !== 'origin')
-                .map(([k, v]) => `${k}:${v}`).join('; ');
-
-            html += `<img src="${img}" class="slide-decoration" style="${styleString}; transform: ${pos.origin} rotate(${rot}deg)">`;
-        });
-    }
-
     const hasSpecialItems = data.content.some(item => item.type !== 'card');
     const sparseClass = (data.content.length <= 2 && !data.isCover && !hasSpecialItems) ? 'sparse-grid' : '';
     const layout12Class = (data.content.length === 3 && !data.isCover && !hasSpecialItems) ? 'layout-1-2' : '';
     html += `<div class="content-grid ${sparseClass} ${layout12Class} ${data.isCover ? 'cover-grid' : ''}">`;
 
-    const cardsData = data.content.filter(c => c.type === 'card');
-    const hasOddCards = cardsData.length % 2 !== 0;
-
     data.content.forEach((item, index) => {
         const isFixed = data.isCover || item.type !== 'card';
-        const expandedClass = (isExpandedAll || isFixed) ? 'expanded' : '';
+        const expandedClass = isFixed ? 'expanded' : '';
         const fixedClass = isFixed ? 'expanded-fixed' : '';
-
-        // Improved Orphan Detection
-        const nonFullWidthCards = cardsData.filter(c => !c.fullWidth);
-        const isLastOrphan = !item.fullWidth && item === nonFullWidthCards[nonFullWidthCards.length - 1] && nonFullWidthCards.length % 2 !== 0;
-        const orphanClass = isLastOrphan ? 'orphan' : '';
 
         if (item.type === 'card') {
             const clickHandler = data.isCover ? '' : `onclick="openModal(${currentSlide}, ${index})"`;
             html += `
-                <div class="card ${expandedClass} ${fixedClass} ${item.fullWidth ? 'full-width' : ''} ${orphanClass}" ${clickHandler}>
+                <div class="card ${expandedClass} ${fixedClass} ${item.fullWidth ? 'full-width' : ''}" ${clickHandler}>
                     <h3>${item.title}</h3>
                     <p>${item.text}</p>
                     <div class="details">
@@ -617,7 +649,7 @@ function renderSlide() {
                                 <div class="step-card" onclick="openModalWithData('${s.title}', '${s.desc.replace(/'/g, "\\'")}', '${hasImage}')" style="cursor: pointer">
                                     <div class="step-number">${s.n}</div>
                                     <strong>${s.title}</strong>
-                                    <p style="font-size: 0.9rem; margin-top: 0.5rem;">${s.desc}</p>
+                                    <p>${s.desc}</p>
                                 </div>
                             `;
             }).join('')}
@@ -648,6 +680,16 @@ function renderSlide() {
 
     container.innerHTML = '';
     container.appendChild(slide);
+    for (const item of slide.querySelectorAll('[onclick]')) {
+        item.setAttribute('role', 'button');
+        item.tabIndex = 0;
+        item.onkeydown = event => {
+            if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                item.click();
+            }
+        };
+    }
 
     // Update interactive indicator
     const slideInput = document.getElementById('slideInput');
@@ -663,14 +705,12 @@ function renderSlide() {
     localStorage.setItem('currentSlide', currentSlide);
 
     // Ensure we start at the top of the new slide
-    window.scrollTo(0, 0);
+    container.scrollTop = 0;
 }
 
 function nextSlide() {
     if (currentSlide < slidesData.length - 1) {
         currentSlide++;
-        isExpandedAll = false; // Reset expansion state for new slide
-        document.getElementById('expandAllBtn').innerText = 'Expandir Todo';
         renderSlide();
         updateControls();
     }
@@ -679,8 +719,6 @@ function nextSlide() {
 function prevSlide() {
     if (currentSlide > 0) {
         currentSlide--;
-        isExpandedAll = false; // Reset expansion state for new slide
-        document.getElementById('expandAllBtn').innerText = 'Expandir Todo';
         renderSlide();
         updateControls();
     }
@@ -688,47 +726,7 @@ function prevSlide() {
 
 function updateControls() {
     document.getElementById('prevBtn').disabled = currentSlide === 0;
-    document.getElementById('nextBtn').innerText = currentSlide === slidesData.length - 1 ? 'Finalizar' : 'Siguiente';
-    if (currentSlide === slidesData.length - 1) {
-        document.getElementById('nextBtn').innerHTML = 'Finalizar <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>';
-    } else {
-        document.getElementById('nextBtn').innerHTML = 'Siguiente <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>';
-    }
+    document.getElementById('nextBtn').disabled = currentSlide === slidesData.length - 1;
 }
 
-document.addEventListener('DOMContentLoaded', () => {
-    init();
-    adjustViewport(); // Ejecutar después de que el DOM esté listo
-});
-
-/**
- * Optimizador de Visibilidad Móvil (Modo Computadora Automático)
- * Usa dimensiones físicas (screen.*) para detección confiable.
- */
-function isMobileLandscape() {
-    // Detección basada solo en dimensiones de pantalla física
-    // No usamos isTouchDevice para evitar fallos en algunos navegadores Android
-    const isLandscape = screen.width > screen.height;
-    const isSmallScreen = Math.min(screen.width, screen.height) < 500;
-    return isLandscape && isSmallScreen;
-}
-
-function adjustViewport() {
-    const viewport = document.querySelector('meta[name="viewport"]');
-    if (isMobileLandscape()) {
-        // Modo Horizontal en Móvil: Forzamos vista de escritorio
-        viewport.setAttribute('content', 'width=1600');
-        document.body.classList.add('mobile-landscape-opt');
-    } else {
-        // Modo Normal: escala estándar
-        viewport.setAttribute('content', 'width=device-width, initial-scale=1.0');
-        document.body.classList.remove('mobile-landscape-opt');
-    }
-}
-
-// Escuchar cambios de orientación
-window.addEventListener('resize', adjustViewport);
-window.addEventListener('orientationchange', () => {
-    // Pequeño delay para que el navegador actualice screen.width/height
-    setTimeout(adjustViewport, 100);
-});
+document.addEventListener('DOMContentLoaded', init);
