@@ -7,7 +7,7 @@ const slidesData = [
                 "type": "card",
                 "title": "Configuración de redes inalámbricas",
                 "text": "Conmutación y enrutamiento de redes de datos · 6.º C<br>Docente: Ing. Marvin Alejandro Arceo Alcocer",
-                "details": "Pedro Antonio Cauich Pat y Gabriel Danneshe Corona Noh<br>Juan José Dzul Dzul y José Manuel Huh Puc",
+                "details": "Pedro Antonio Cauich Pat<br>Gabriel Danneshe Corona Noh<br>Juan José Dzul Dzul<br>José Manuel Huh Puc",
                 "image": "images/Topologia.png",
                 "fullWidth": true
             }
